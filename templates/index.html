@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Festival E-Commerce Analytics Dashboard</title>
+    <link rel="stylesheet" href="/static/style.css">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body>
+
+<div class="dashboard">
+
+    <div class="header">
+        <h1>Festival E-Commerce Analytics Dashboard</h1>
+        <p>Advanced analysis of festival season impact on sales, traffic, discounts, conversion rate and ROI</p>
+    </div>
+
+    <div class="cards">
+        <div class="card"><h3>Total Sales</h3><p>₹{{ total_sales }}</p></div>
+        <div class="card"><h3>Total Traffic</h3><p>{{ total_traffic }}</p></div>
+        <div class="card"><h3>Total Orders</h3><p>{{ total_orders }}</p></div>
+        <div class="card"><h3>Avg Discount</h3><p>{{ avg_discount }}%</p></div>
+        <div class="card"><h3>Avg Conversion</h3><p>{{ avg_conversion }}%</p></div>
+        <div class="card"><h3>Avg ROI</h3><p>{{ avg_roi }}%</p></div>
+    </div>
+
+    <div class="insights">
+        <h2>Business Insights</h2>
+        <p><b>Best Festival:</b> {{ best_festival }}</p>
+        <p><b>Best Category:</b> {{ best_category }}</p>
+        <p>Festival campaigns increase website traffic, sales, customer orders and conversion rate.</p>
+        <p>Higher discounts and ad spend improve customer engagement during festive seasons.</p>
+    </div>
+
+    <div class="charts">
+        <div class="chart-box"><h2>Festival Wise Sales</h2><canvas id="salesChart"></canvas></div>
+        <div class="chart-box"><h2>Festival Wise Traffic</h2><canvas id="trafficChart"></canvas></div>
+        <div class="chart-box"><h2>Orders Trend</h2><canvas id="ordersChart"></canvas></div>
+        <div class="chart-box"><h2>Discount Analysis</h2><canvas id="discountChart"></canvas></div>
+        <div class="chart-box"><h2>Conversion Rate</h2><canvas id="conversionChart"></canvas></div>
+        <div class="chart-box"><h2>Category Wise Sales</h2><canvas id="categoryChart"></canvas></div>
+    </div>
+
+    <div class="table-section">
+        <h2>Dataset Table</h2>
+        <table>
+            <thead>
+                <tr>
+                    <th>Date</th>
+                    <th>Festival</th>
+                    <th>Category</th>
+                    <th>Traffic</th>
+                    <th>Orders</th>
+                    <th>Sales</th>
+                    <th>Discount</th>
+                    <th>Ad Spend</th>
+                    <th>Conversion</th>
+                    <th>ROI</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for row in table_data %}
+                <tr>
+                    <td>{{ row.Date }}</td>
+                    <td>{{ row.Festival }}</td>
+                    <td>{{ row.Category }}</td>
+                    <td>{{ row.Traffic }}</td>
+                    <td>{{ row.Orders }}</td>
+                    <td>₹{{ row.Sales }}</td>
+                    <td>{{ row.Discount }}%</td>
+                    <td>₹{{ row.Ad_Spend }}</td>
+                    <td>{{ row.Conversion_Rate }}%</td>
+                    <td>{{ row.ROI }}%</td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+
+</div>
+
+<script>
+    const festivals = {{ festivals | tojson }};
+    const sales = {{ sales | tojson }};
+    const traffic = {{ traffic | tojson }};
+    const orders = {{ orders | tojson }};
+    const discounts = {{ discounts | tojson }};
+    const conversions = {{ conversions | tojson }};
+    const roi = {{ roi | tojson }};
+    const categories = {{ categories | tojson }};
+    const categorySales = {{ category_sales | tojson }};
+</script>
+
+<script src="/static/script.js"></script>
+</body>
+</html>
